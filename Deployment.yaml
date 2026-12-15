@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: welcome-qa-batch
+  namespace: jenkins-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: welcome-qa-batch
+  template:
+    metadata:
+      labels:
+        app: welcome-qa-batch
+    spec:
+      containers:
+        - name: welcome-qa-batch
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
